@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { CookieSettingsButton } from "@/components/cookie-consent";
 
 export const metadata: Metadata = {
   title: "SmartReply - Open source Instagram comment-to-DM automation",
@@ -480,6 +481,7 @@ export default async function Home() {
             </svg>
             {stars !== null && <span>{formatStars(stars)}</span>}
           </a>
+          <CookieSettingsButton className="transition hover:text-zinc-900" />
         </div>
       </footer>
     </main>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
+import { CookieConsent } from "@/components/cookie-consent";
+import { ConsentAnalytics } from "@/components/consent-analytics";
 
 export const metadata: Metadata = {
   title: "SmartReply - Open source Instagram comment-to-DM automation",
@@ -24,7 +25,8 @@ export default function RootLayout({
     <html lang="en" className="h-full dark">
       <body className="min-h-full bg-background text-foreground font-sans antialiased">
         {children}
-        <Analytics />
+        <CookieConsent />
+        <ConsentAnalytics />
       </body>
     </html>
   );
