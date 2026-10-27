@@ -1,25 +1,30 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { CONSENT_OPEN_EVENT, getConsent, setConsent } from "@/lib/consent";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { CONSENT_OPEN_EVENT, getConsent, onConsentChange, setConsent } from "@/lib/consent";
 
 /**
  * First-party cookie banner. It never loads a third-party asset. Optional
  * scripts stay off until the visitor chooses Accept.
  */
-export function CookieConsent() {
-  const [visible, setVisible] = useState(false);
+const subscribe = (notify: () => void) => onConsentChange(notify);
 
+export function CookieConsent() {
+  // Banner shows while no decision is stored, or when reopened via settings.
+  const needsChoice = useSyncExternalStore(subscribe, () => getConsent() === null, () => false);
+  const [reopened, setReopened] = useState(false);
+  const visible = needsChoice || reopened;
+
+  // setState inside the event callback (not the effect body) is allowed.
   useEffect(() => {
-    setVisible(getConsent() === null);
-    const open = () => setVisible(true);
+    const open = () => setReopened(true);
     document.addEventListener(CONSENT_OPEN_EVENT, open);
     return () => document.removeEventListener(CONSENT_OPEN_EVENT, open);
   }, []);
 
   const choose = (choice: "accepted" | "declined") => {
     setConsent(choice);
-    setVisible(false);
+    setReopened(false);
   };
 
   if (!visible) return null;
