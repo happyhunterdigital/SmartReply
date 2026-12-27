@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { CookieSettingsButton } from "@/components/cookie-consent";
+import { buildPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "SmartReply - Open source Instagram comment-to-DM automation",
   description:
     "A free, self-hosted ManyChat alternative. Turn Instagram keyword comments into automatic private replies using the official Meta API.",
-};
+  path: "/",
+});
 
 const GITHUB_URL = "https://github.com/happyhunterdigital/SmartReply";
 
@@ -106,7 +108,7 @@ function OverviewPreview() {
     <AppWindow label="app / overview">
       <div className="flex items-end justify-between">
         <div>
-          <h3 className="text-base font-semibold text-foreground">Overview</h3>
+          <p className="text-base font-semibold text-foreground">Overview</p>
           <p className="mt-1 text-xs text-muted">
             Recent — 24 posts from @studio.store
           </p>
@@ -128,7 +130,7 @@ function OverviewPreview() {
             Followers over time
           </p>
           <p className="text-xs text-muted">
-            48,210 <span className="text-success">+1,240</span> · 30d
+            48,210 <span className="text-green-800">+1,240</span> · 30d
           </p>
         </div>
         <svg
@@ -187,7 +189,7 @@ function MatchedCommentCard() {
         <p className="text-xs text-muted">
           Matched <span className="text-accent">GUIDE</span>
         </p>
-        <p className="mt-1 text-sm font-medium text-success">
+        <p className="mt-1 text-sm font-medium text-green-800">
           Queued private reply
         </p>
       </div>
@@ -215,16 +217,16 @@ const dashboardChart: [string, number][] = [
 ];
 
 const dashboardActivity = [
-  ["@maya.co", "Product guide reply", "Sent", "text-success"],
-  ["@founder.ray", "Price request", "Sent", "text-success"],
-  ["@shop.ava", "Lead magnet", "Queued", "text-warning"],
+  ["@maya.co", "Product guide reply", "Sent", "text-green-800"],
+  ["@founder.ray", "Price request", "Sent", "text-green-800"],
+  ["@shop.ava", "Lead magnet", "Queued", "text-amber-800"],
 ];
 
 function DashboardPreview() {
   const maxDM = Math.max(...dashboardChart.map(([, n]) => n));
   return (
     <AppWindow label="app / dashboard">
-      <h3 className="text-base font-semibold text-foreground">Hello, Maya!</h3>
+      <p className="text-base font-semibold text-foreground">Hello, Maya!</p>
       <p className="mt-1 text-xs text-muted">2 connected accounts · 340 contacts</p>
 
       <div className="mt-4 grid grid-cols-3 gap-3">
@@ -298,7 +300,11 @@ export default async function Home() {
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 text-sm font-semibold text-zinc-600 transition hover:text-zinc-900"
-              aria-label="View SmartReply on GitHub"
+              aria-label={
+                stars !== null
+                  ? `View SmartReply on GitHub (${formatStars(stars)} stars)`
+                  : "View SmartReply on GitHub"
+              }
             >
               <svg viewBox="0 0 16 16" aria-hidden="true" className="h-4 w-4 fill-current">
                 <path d={githubIconPath} />
@@ -307,7 +313,7 @@ export default async function Home() {
             </a>
             <Link
               href="/login"
-              className="inline-flex items-center justify-center gap-2 bg-orange-500 px-4 py-2 text-sm font-bold text-white transition hover:bg-orange-600"
+              className="inline-flex items-center justify-center gap-2 bg-orange-700 px-4 py-2 text-sm font-bold text-white transition hover:bg-orange-800"
             >
               Get started
             </Link>
@@ -334,7 +340,7 @@ export default async function Home() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link
               href="/login"
-              className="inline-flex items-center justify-center gap-2 bg-orange-500 px-6 py-3 text-sm font-bold text-white transition hover:bg-orange-600"
+              className="inline-flex items-center justify-center gap-2 bg-orange-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-orange-800"
             >
               Get started
             </Link>
@@ -367,7 +373,7 @@ export default async function Home() {
       <section id="how" className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-center">
           <div>
-            <p className="text-sm font-bold uppercase text-orange-600">How it works</p>
+            <p className="text-sm font-bold uppercase text-orange-700">How it works</p>
             <h2 className="mt-3 text-4xl font-black leading-tight text-zinc-900 sm:text-5xl">
               A comment in, a DM out
             </h2>
@@ -384,7 +390,7 @@ export default async function Home() {
                 key={step.title}
                 className="grid gap-4 border border-zinc-200 bg-zinc-50 p-5 sm:grid-cols-[120px_1fr]"
               >
-                <p className="text-sm font-bold text-orange-600">{step.eyebrow}</p>
+                <p className="text-sm font-bold text-orange-700">{step.eyebrow}</p>
                 <div>
                   <h3 className="text-xl font-bold text-zinc-900">{step.title}</h3>
                   <p className="mt-2 text-sm leading-6 text-zinc-600">{step.description}</p>
@@ -400,7 +406,7 @@ export default async function Home() {
           <DashboardPreview />
 
           <div>
-            <p className="text-sm font-bold uppercase text-orange-600">The dashboard</p>
+            <p className="text-sm font-bold uppercase text-orange-700">The dashboard</p>
             <h2 className="mt-3 text-4xl font-black leading-tight text-zinc-900 sm:text-5xl">
               See exactly what happened
             </h2>
@@ -414,7 +420,7 @@ export default async function Home() {
 
       <section id="features" className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-sm font-bold uppercase text-orange-600">What&rsquo;s included</p>
+          <p className="text-sm font-bold uppercase text-orange-700">What&rsquo;s included</p>
           <h2 className="mt-3 text-4xl font-black leading-tight text-zinc-900 sm:text-5xl">
             Everything, no tiers
           </h2>
@@ -449,7 +455,7 @@ export default async function Home() {
           <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
             <Link
               href="/login"
-              className="inline-flex items-center justify-center gap-2 bg-orange-500 px-6 py-3 text-sm font-bold text-white transition hover:bg-orange-600"
+              className="inline-flex items-center justify-center gap-2 bg-orange-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-orange-800"
             >
               Get started
             </Link>
@@ -464,24 +470,46 @@ export default async function Home() {
       </section>
 
       <footer className="border-t border-zinc-200 py-8">
-        <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 text-sm text-zinc-500 sm:px-6 lg:px-8">
-          <span className="font-semibold text-zinc-600">SmartReply</span>
-          <a
-            href={GITHUB_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 transition hover:text-zinc-900"
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-5 px-5 text-sm text-zinc-600 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+          <span className="font-semibold text-zinc-700">SmartReply</span>
+          <nav
+            aria-label="Footer"
+            className="flex flex-wrap items-center gap-x-5 gap-y-3"
           >
-            <svg
-              viewBox="0 0 16 16"
-              aria-hidden="true"
-              className="h-4 w-4 fill-current"
+            <Link href="/templates" className="transition hover:text-zinc-900">
+              Templates
+            </Link>
+            <Link href="/privacy" className="transition hover:text-zinc-900">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="transition hover:text-zinc-900">
+              Terms of Service
+            </Link>
+            <Link href="/data-deletion" className="transition hover:text-zinc-900">
+              Data Deletion
+            </Link>
+            <CookieSettingsButton className="transition hover:text-zinc-900" />
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 transition hover:text-zinc-900"
+              aria-label={
+                stars !== null
+                  ? `SmartReply on GitHub (${formatStars(stars)} stars)`
+                  : "SmartReply on GitHub"
+              }
             >
-              <path d={githubIconPath} />
-            </svg>
-            {stars !== null && <span>{formatStars(stars)}</span>}
-          </a>
-          <CookieSettingsButton className="transition hover:text-zinc-900" />
+              <svg
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+                className="h-4 w-4 fill-current"
+              >
+                <path d={githubIconPath} />
+              </svg>
+              {stars !== null && <span>{formatStars(stars)}</span>}
+            </a>
+          </nav>
         </div>
       </footer>
     </main>
